@@ -39,6 +39,18 @@
   .muted{color:var(--ink2)}
   .dot{width:7px;height:7px;border-radius:999px;background:var(--accent);display:inline-block}
 
+
+  /* 色块 + 扁平图标：打破白卡片的单调 */
+  .t-v{background:#F1EEFF;color:#6D4AFF} .t-b{background:#E8F1FF;color:#2C6DD1}
+  .t-g{background:#E6F6EC;color:#12805C} .t-a{background:#FDF3DC;color:#B0760A}
+  .t-r{background:#FDECE8;color:#C0402F} .t-t{background:#E2F4F3;color:#0E8A8A}
+  html[data-theme="dark"] .t-v{background:#221D42;color:#B9A2FF}
+  html[data-theme="dark"] .t-b{background:#132239;color:#7FB0FF}
+  html[data-theme="dark"] .t-g{background:#122C1E;color:#5FD79A}
+  html[data-theme="dark"] .t-a{background:#33270D;color:#EFBE55}
+  html[data-theme="dark"] .t-r{background:#33170F;color:#F58C7A}
+  html[data-theme="dark"] .t-t{background:#0E2B2B;color:#5ED3CF}
+
   /* 顶栏 */
   header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 86%,transparent);
          backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
@@ -63,9 +75,11 @@
 
   /* 首屏 */
   .hero{position:relative;padding:66px 0 0;text-align:center;overflow:hidden}
-  .hero-map{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;
-            mask-image:linear-gradient(180deg,rgba(0,0,0,.95) 0%,rgba(0,0,0,.9) 55%,rgba(0,0,0,0) 100%);
-            -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.95) 0%,rgba(0,0,0,.9) 55%,rgba(0,0,0,0) 100%)}
+  .hero-map{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;opacity:.92;
+            mask-image:radial-gradient(56% 50% at 50% 42%, rgba(0,0,0,0) 0%, rgba(0,0,0,.5) 62%, rgba(0,0,0,.95) 100%);
+            -webkit-mask-image:radial-gradient(56% 50% at 50% 42%, rgba(0,0,0,0) 0%, rgba(0,0,0,.5) 62%, rgba(0,0,0,.95) 100%)}
+  .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34%;z-index:0;pointer-events:none;
+               background:linear-gradient(180deg,rgba(255,255,255,0) 0%,var(--bg) 92%)}
   .hero-map img{position:absolute;top:-40px;left:50%;transform:translateX(-50%);width:100%;min-width:1180px;height:auto;display:block}
   .hero-map .map-dark{display:none}
   html[data-theme="dark"] .hero-map .map-light{display:none}
@@ -131,8 +145,9 @@
          padding:18px 20px;transition:.16s}
   .lcard:hover{border-color:#D8D8DE;box-shadow:var(--shadow-m);transform:translateY(-2px)}
   html[data-theme="dark"] .lcard:hover{border-color:#2E313A}
-  .lcard .num{width:34px;height:34px;border-radius:11px;flex:none;display:grid;place-items:center;font-size:12.5px;font-weight:800;
-              background:var(--bg2);color:var(--ink2);border:1px solid var(--line)}
+  .lcard .icon{width:40px;height:40px;border-radius:12px;flex:none;display:grid;place-items:center}
+  .lcard .icon svg{width:20px;height:20px}
+  .lcard .num{font-size:11.5px;font-weight:800;color:var(--ink3);letter-spacing:.06em;margin-right:8px}
   .lcard h3{margin:0 0 5px;font-size:15.5px;letter-spacing:-.01em}
   .lcard p{margin:0;font-size:13px;color:var(--ink2);line-height:1.55}
   .lcard .arrow{position:absolute;right:16px;top:16px;color:var(--ink3);transition:.16s}
@@ -145,8 +160,8 @@
   .split{display:grid;grid-template-columns:.95fr 1.05fr;gap:44px;align-items:start}
   .feat{display:grid;grid-template-columns:1fr 1fr;gap:14px}
   .fbox{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:18px}
-  .fbox .ic{width:32px;height:32px;border-radius:10px;background:var(--bg2);display:grid;place-items:center;margin-bottom:12px}
-  .fbox .ic svg{width:17px;height:17px;color:var(--ink)}
+  .fbox .ic{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;margin-bottom:12px}
+  .fbox .ic svg{width:18px;height:18px}
   .fbox h4{margin:0 0 6px;font-size:14px;font-weight:650}
   .fbox p{margin:0;font-size:12.5px;color:var(--ink2);line-height:1.55}
 
@@ -175,14 +190,20 @@
   .stage{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:20px}
   .stage.now{border-color:#DCD8FF;background:linear-gradient(180deg,var(--brand-soft) 0%,var(--bg) 62%)}
   html[data-theme="dark"] .stage.now{border-color:#2C2752;background:linear-gradient(180deg,#17152B 0%,var(--bg) 62%)}
-  .stage .st-no{font-size:12px;font-weight:700;color:var(--accent)}
+  .stage .st-no{font-size:12px;font-weight:700;color:var(--ink3);display:inline-flex;align-items:center;gap:7px}
+  .stage .st-no i{width:16px;height:16px;border-radius:999px;display:grid;place-items:center;font-style:normal;font-size:10px;color:#fff;background:var(--ok)}
+  .stage.now .st-no i{background:var(--brand)}
+  .stage.now .st-no{color:var(--brand)}
   .stage h3{margin:10px 0 8px;font-size:15.5px}
   .stage p{margin:0;font-size:13px;color:var(--ink2)}
 
   /* 关于 / 联系 */
   .about{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
   .abox{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px}
-  .abox h4{margin:0 0 6px;font-size:14px;font-weight:650}
+  .abox .ah{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+  .abox .ah i{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-style:normal;flex:none}
+  .abox .ah i svg{width:15px;height:15px}
+  .abox h4{margin:0;font-size:14px;font-weight:650}
   .abox p{margin:0;font-size:13px;color:var(--ink2)}
   .cta{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;
        border:1px solid var(--line);border-radius:20px;padding:28px 30px;background:var(--bg2)}
@@ -322,22 +343,22 @@
       </div>
       <div class="feat">
         <div class="fbox">
-          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h7"/></svg></div>
+          <div class="ic t-v"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="M10.2 8.8 15.4 12l-5.2 3.2z"/></svg></div>
           <h4>当场能试</h4>
           <p>首页那条就是真功能，粘一句文案点一下就出结论，不用跳走。</p>
         </div>
         <div class="fbox">
-          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5"/></svg></div>
+          <div class="ic t-t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.6 12.6h4l2.2-6 4 12 2.2-6h4.4"/></svg></div>
           <h4>数据是活的</h4>
           <p>仓库数、最近推送、最近一次部署结论，都是打开这一页时现拉的。</p>
         </div>
         <div class="fbox">
-          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></div>
+          <div class="ic t-a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.6v11.2M7.4 10.4 12 15l4.6-4.6M5 20.4h14"/></svg></div>
           <h4>源码能带走</h4>
           <p>一个按钮打包这段源码，MIT，改完就是你的。</p>
         </div>
         <div class="fbox">
-          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg></div>
+          <div class="ic t-g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="M8.4 12.2l2.4 2.4 4.8-5"/></svg></div>
           <h4>每条都能验</h4>
           <p>60 条页面断言加 33 条单测，绿的就是绿的，你可以自己复跑。</p>
         </div>
@@ -395,17 +416,17 @@
       </div>
       <div class="road">
         <div class="stage">
-          <span class="st-no">0 到 1 · 已完成</span>
+          <span class="st-no"><i>✓</i>0 到 1 · 已完成</span>
           <h3>先做入口</h3>
           <p>首页一句话说清在做什么，关于我四条，一个行动入口。第一版只有这三样，能不装不注册手机打开就看完。</p>
         </div>
         <div class="stage">
-          <span class="st-no">1 到 10 · 已完成</span>
+          <span class="st-no"><i>✓</i>1 到 10 · 已完成</span>
           <h3>接上产品和工具</h3>
           <p>把 08 体检器和 09 工作台挂进来，首页能直接试一次，每件都开源，源码能一键带走。</p>
         </div>
         <div class="stage now">
-          <span class="st-no">10 到 100 · 正在做</span>
+          <span class="st-no"><i>→</i>10 到 100 · 正在做</span>
           <h3>让页面自己活</h3>
           <p>接上 GitHub 公开数据：仓库数、最近推送、最近一次部署的结论，推一次主干就自动重发。</p>
         </div>
@@ -422,10 +443,10 @@
         </div>
       </div>
       <div class="about">
-        <div class="abox"><h4>在做什么</h4><p>给门店做活动内容：从判断接不接，到文案体检，到交付清单。也在给同行做工具，把重复的手工活变成一次点选。</p></div>
-        <div class="abox"><h4>怎么做</h4><p>先跑通一条流，再往上长功能。每件都做成一个 HTML 加一个 JS，没有依赖没有构建，双击就能开。</p></div>
-        <div class="abox"><h4>能验证到哪一步</h4><p>工作台 33 条单元测试加 60 条页面断言，地址后面加 selftest=1 就能自己看，每次推送自动跑一遍。</p></div>
-        <div class="abox"><h4>不做什么</h4><p>不放真实客户的名字和数字，不做 CRM，不做财务，不替你下判断。这里只有工具和我自己写的东西。</p></div>
+        <div class="abox"><div class="ah"><i class="t-v"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13.8 6.2a3.6 3.6 0 0 0 5 5l1.4 1.4-2.4 2.4-9.6-9.6 2.4-2.4z"/><path d="M8.2 9.4 3 14.6l2.8 2.8 5.2-5.2"/></svg></i><h4>在做什么</h4></div><p>给门店做活动内容：从判断接不接，到文案体检，到交付清单。也在给同行做工具，把重复的手工活变成一次点选。</p></div>
+        <div class="abox"><div class="ah"><i class="t-b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.4 3.4 8 12 12.6 20.6 8z"/><path d="M3.4 12.6 12 17.2l8.6-4.6"/><path d="M3.4 16.8 12 21.4l8.6-4.6"/></svg></i><h4>怎么做</h4></div><p>先跑通一条流，再往上长功能。每件都做成一个 HTML 加一个 JS，没有依赖没有构建，双击就能开。</p></div>
+        <div class="abox"><div class="ah"><i class="t-g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="M8.4 12.2l2.4 2.4 4.8-5"/></svg></i><h4>能验证到哪一步</h4></div><p>工作台 33 条单元测试加 60 条页面断言，地址后面加 selftest=1 就能自己看，每次推送自动跑一遍。</p></div>
+        <div class="abox"><div class="ah"><i class="t-r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.4v15.2M6.4 19.6h11.2"/><path d="M4.4 8.4h15.2"/><path d="M4.4 8.4 2.4 13.6a3 3 0 0 0 4 0z"/><path d="M19.6 8.4l-2 5.2a3 3 0 0 0 4 0z"/></svg></i><h4>不做什么</h4></div><p>不放真实客户的名字和数字，不做 CRM，不做财务，不替你下判断。这里只有工具和我自己写的东西。</p></div>
       </div>
     </div>
   </section>
@@ -477,24 +498,49 @@ function themeToggle(){
 })();
 document.getElementById('built').textContent = '更新于 ' + new Date().toISOString().slice(0,10);
 
+
+/* 扁平 SVG 图标（线宽统一 1.9，圆角端点） */
+const I = {
+  target: '<circle cx="12" cy="12" r="8.2"/><circle cx="12" cy="12" r="3.2"/><path d="M12 1.6v3.2M12 19.2v3.2M1.6 12h3.2M19.2 12h3.2"/>',
+  users: '<circle cx="9" cy="8" r="3.2"/><path d="M3 19.4a6 6 0 0 1 12 0"/><path d="M16.5 6.2a3 3 0 0 1 0 5.6M18 19.4a5.4 5.4 0 0 0-2.4-4.4"/>',
+  layers: '<path d="M12 3.4 3.4 8 12 12.6 20.6 8z"/><path d="M3.4 12.6 12 17.2l8.6-4.6"/><path d="M3.4 16.8 12 21.4l8.6-4.6"/>',
+  triangle: '<path d="M12 4.2 21 19.6H3z"/><path d="M12 9.6v4.2M12 16.4h.01"/>',
+  book: '<path d="M4.5 5.2A2.2 2.2 0 0 1 6.7 3H19v15.6H6.7a2.2 2.2 0 0 0-2.2 2.2z"/><path d="M4.5 5.2V20.8"/><path d="M8.6 7.6h7"/>',
+  clip: '<rect x="5" y="4.4" width="14" height="16" rx="2.6"/><path d="M9 4.4V3.2h6v1.2"/><path d="M9 10.4h6M9 14.4h4"/>',
+  copy: '<rect x="8.4" y="8.4" width="11.2" height="11.2" rx="2.4"/><path d="M5.6 15.6H4.4A1.2 1.2 0 0 1 3.2 14.4V5.6a1.2 1.2 0 0 1 1.2-1.2h8.8a1.2 1.2 0 0 1 1.2 1.2v1.2"/>',
+  shield: '<path d="M12 3.2 5 6v6.2c0 4.2 2.9 7.4 7 8.6 4.1-1.2 7-4.4 7-8.6V6z"/><path d="M9.2 12.2l2 2 3.6-3.8"/>',
+  board: '<rect x="3.4" y="4.4" width="5" height="15.2" rx="1.6"/><rect x="9.8" y="4.4" width="5" height="10.6" rx="1.6"/><rect x="16.2" y="4.4" width="4.4" height="7" rx="1.6"/>',
+  globe: '<circle cx="12" cy="12" r="8.6"/><path d="M3.4 12h17.2"/><path d="M12 3.4c2.6 2.6 2.6 14.4 0 17.2M12 3.4c-2.6 2.6-2.6 14.4 0 17.2"/>',
+  play: '<circle cx="12" cy="12" r="8.6"/><path d="M10.2 8.8 15.4 12l-5.2 3.2z"/>',
+  pulse: '<path d="M3.6 12.6h4l2.2-6 4 12 2.2-6h4.4"/>',
+  download: '<path d="M12 3.6v11.2M7.4 10.4 12 15l4.6-4.6M5 20.4h14"/>',
+  check: '<circle cx="12" cy="12" r="8.6"/><path d="M8.4 12.2l2.4 2.4 4.8-5"/>',
+  hammer: '<path d="M13.8 6.2a3.6 3.6 0 0 0 5 5l1.4 1.4-2.4 2.4-9.6-9.6 2.4-2.4z"/><path d="M8.2 9.4 3 14.6l2.8 2.8 5.2-5.2"/>',
+  eye: '<path d="M2.6 12S6.2 6.4 12 6.4 21.4 12 21.4 12 17.8 17.6 12 17.6 2.6 12 2.6 12z"/><circle cx="12" cy="12" r="2.6"/>',
+  scale: '<path d="M12 4.4v15.2M6.4 19.6h11.2"/><path d="M4.4 8.4h15.2"/><path d="M4.4 8.4 2.4 13.6a3 3 0 0 0 4 0z"/><path d="M19.6 8.4l-2 5.2a3 3 0 0 0 4 0z"/>',
+};
+function svg(name, cls){
+  return '<svg class="' + (cls || '') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' + (I[name] || '') + '</svg>';
+}
+
 /* 十件东西 */
 const WORKS = [
-  { no:'01', title:'先想清楚该不该做', desc:'把一件想做的事拆成可验证的假设，写清哪一步最便宜、失败的样子长什么样。', href:'https://github.com/BOB7880/banfeimao-shadow', label:'场景梳理' },
-  { no:'02', title:'半半：我的另半个自己', desc:'一个只做判断的搭档。接不接、边界在哪、最便宜的验证动作是什么。', href:'https://github.com/BOB7880/banfeimao-shadow', label:'搓 Partner' },
-  { no:'03', title:'一句话能调起来的技能卡', desc:'把「怎么做一次探店短片」这种手艺写成一张卡，下次换个人也能照着跑。', href:'https://github.com/BOB7880/banfeimao-workbench', label:'封装 Skill' },
-  { no:'04', title:'一单到底交几样', desc:'收进来什么、交出去什么、每样凭什么算数，一张三角图讲完。', href:'https://github.com/BOB7880/banfeimao-workbench', label:'双三角' },
-  { no:'05', title:'把散落的东西收进来', desc:'资料放背景，工作台放正在推进的事。两件事分开，才不会被自己淹掉。', href:'https://github.com/BOB7880/banfeimao-notekeeper', label:'建知识库' },
-  { no:'06', title:'记事员：只记录，不瞎指挥', desc:'接住一句话，按四类归档，每天给清单。它不替你判断，只保证你说过的话不丢。', href:'https://github.com/BOB7880/banfeimao-notekeeper', label:'Agent 助理' },
-  { no:'07', title:'六层加一本账', desc:'把角色文档拆成六层，接上判断卡和决策台账。它能被追问，也能被翻旧账。', href:'https://github.com/BOB7880/banfeimao-shadow', label:'Agent 分身' },
-  { no:'08', title:'门店活动文案体检器', desc:'粘一段活动文案，三十秒出体检报告：三秒能看懂，不踩红线，优惠和赠品写清没。', href:'https://bob7880.github.io/banfeimao-store-check/', label:'VibeCoding', hot:'在线能用' },
-  { no:'09', title:'门店活动交付工作台', desc:'一条任务流六个里程碑。看板能拖，日历按截止日排，时间线看得出哪周挤。', href:'https://bob7880.github.io/banfeimao-workbench/', label:'AI 工作台', hot:'在线能用' },
-  { no:'10', title:'就是这一页', desc:'把十件东西摆到一个地址上。页面自己会拉数据，push 就更新，手机打开也正常。', href:'#top', label:'个人网站', hot:'你正在看' },
+  { no:'01', label:'场景梳理', title:'先想清楚该不该做', desc:'把一件想做的事拆成可验证的假设，写清哪一步最便宜、失败的样子长什么样。', href:'https://github.com/BOB7880/banfeimao-shadow', icon:'target', tint:'t-v' },
+  { no:'02', label:'搓 Partner', title:'半半：我的另半个自己', desc:'一个只做判断的搭档。接不接、边界在哪、最便宜的验证动作是什么。', href:'https://github.com/BOB7880/banfeimao-shadow', icon:'users', tint:'t-v' },
+  { no:'03', label:'封装 Skill', title:'一句话能调起来的技能卡', desc:'把「怎么做一次探店短片」这种手艺写成一张卡，下次换个人也能照着跑。', href:'https://github.com/BOB7880/banfeimao-workbench', icon:'layers', tint:'t-b' },
+  { no:'04', label:'双三角', title:'一单到底交几样', desc:'收进来什么、交出去什么、每样凭什么算数，一张三角图讲完。', href:'https://github.com/BOB7880/banfeimao-workbench', icon:'triangle', tint:'t-b' },
+  { no:'05', label:'建知识库', title:'把散落的东西收进来', desc:'资料放背景，工作台放正在推进的事。两件事分开，才不会被自己淹掉。', href:'https://github.com/BOB7880/banfeimao-notekeeper', icon:'book', tint:'t-t' },
+  { no:'06', label:'Agent 助理', title:'记事员：只记录，不瞎指挥', desc:'接住一句话，按四类归档，每天给清单。它不替你判断，只保证你说过的话不丢。', href:'https://github.com/BOB7880/banfeimao-notekeeper', icon:'clip', tint:'t-t' },
+  { no:'07', label:'Agent 分身', title:'六层加一本账', desc:'把角色文档拆成六层，接上判断卡和决策台账。它能被追问，也能被翻旧账。', href:'https://github.com/BOB7880/banfeimao-shadow', icon:'copy', tint:'t-a' },
+  { no:'08', label:'VibeCoding', title:'门店活动文案体检器', desc:'粘一段活动文案，三十秒出体检报告：三秒能看懂，不踩红线，优惠和赠品写清没。', href:'https://bob7880.github.io/banfeimao-store-check/', icon:'shield', tint:'t-g', hot:'在线能用' },
+  { no:'09', label:'AI 工作台', title:'门店活动交付工作台', desc:'一条任务流六个里程碑。看板能拖，日历按截止日排，时间线看得出哪周挤。', href:'https://bob7880.github.io/banfeimao-workbench/', icon:'board', tint:'t-g', hot:'在线能用' },
+  { no:'10', label:'个人网站', title:'就是这一页', desc:'把十件东西摆到一个地址上。页面自己会拉数据，push 就更新，手机打开也正常。', href:'#top', icon:'globe', tint:'t-r', hot:'你正在看' },
 ];
 document.getElementById('wall').innerHTML = WORKS.map(function(w){
   return '<a class="lcard" href="' + w.href + '"' + (w.href.charAt(0) === '#' ? '' : ' target="_blank" rel="noopener"') + '>' +
     '<span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>' +
-    '<span class="num">' + w.no + '</span>' +
-    '<span style="min-width:0"><h3>' + w.label + (w.hot ? '<span class="chip">' + w.hot + '</span>' : '') + '</h3>' +
+    '<span class="icon ' + w.tint + '">' + svg(w.icon) + '</span>' +
+    '<span style="min-width:0"><h3><span class="num">' + w.no + '</span>' + w.label + (w.hot ? '<span class="chip">' + w.hot + '</span>' : '') + '</h3>' +
     '<p>' + w.title + '：' + w.desc + '</p></span></a>';
 }).join('');
 
