@@ -221,6 +221,47 @@
   .qrstrip p{margin:0;font-size:13px;color:var(--ink2);line-height:1.6}
   html[data-theme="dark"] .qrstrip img{background:#fff}
 
+
+  /* 首屏浮动的圆形小店照（参考图里地图上的头像钉） */
+  .pin{position:absolute;margin:0;border-radius:999px;overflow:hidden;border:2px solid var(--bg);
+       box-shadow:0 10px 26px rgba(16,24,40,.16);z-index:2}
+  .pin img{width:100%;height:100%;object-fit:cover;display:block}
+  .pin-a{width:74px;height:74px;left:4%;top:2%;animation:float 7s ease-in-out infinite}
+  .pin-b{width:58px;height:58px;right:6%;top:0;animation:float 8.5s ease-in-out infinite .6s}
+  .pin-c{width:64px;height:64px;left:9%;bottom:8%;animation:float 9s ease-in-out infinite 1.2s}
+  .pin-d{width:52px;height:52px;right:11%;bottom:14%;animation:float 7.6s ease-in-out infinite 1.8s}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+  html[data-theme="dark"] .pin{border-color:#0C0D10;box-shadow:0 10px 26px rgba(0,0,0,.5)}
+
+  /* 小店的日常：不对称照片墙 */
+  .gallery{display:grid;grid-template-columns:1.24fr 1fr 1fr;grid-template-rows:auto auto;gap:14px}
+  .gallery figure{margin:0;position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);
+                  background:var(--sv2);box-shadow:var(--shadow-s)}
+  .gallery img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.3,1)}
+  .gallery figure:hover img{transform:scale(1.035)}
+  .gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 16px 12px;font-size:12.5px;color:#fff;
+                      background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.62));letter-spacing:.01em}
+  .g-big{grid-row:1 / span 2}
+  .g-big img{height:100%;min-height:360px}
+  .g-c{grid-column:2 / span 2}
+  .g-a img,.g-b img,.g-c img{aspect-ratio:16/9}
+
+  /* 滚到才出现，让页面有点呼吸 */
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .7s ease, transform .7s cubic-bezier(.2,.7,.3,1)}
+  .reveal.in{opacity:1;transform:none}
+  .reveal > *{transition:opacity .7s ease, transform .7s cubic-bezier(.2,.7,.3,1)}
+  @media (max-width:900px){
+    .gallery{grid-template-columns:1fr 1fr}
+    .g-big{grid-column:1 / span 2;grid-row:auto}
+    .g-c{grid-column:auto}
+    .g-big img{min-height:0;aspect-ratio:4/3}
+  }
+  @media (max-width:640px){
+    .pin{display:none}
+    .gallery{grid-template-columns:1fr}
+    .g-big{grid-column:auto}
+  }
+
   footer{border-top:1px solid var(--line);padding:26px 0 60px;font-size:12.5px;color:var(--ink3);
          display:flex;gap:10px;flex-wrap:wrap;align-items:center}
   footer a{color:var(--ink2)}
@@ -302,6 +343,10 @@
       </div>
 
       <div class="floatwrap">
+        <figure class="pin pin-a"><img src="assets/shop-1.webp" alt="烘焙店柜台，摆着刚出炉的点心" width="1000" height="1275"></figure>
+        <figure class="pin pin-b"><img src="assets/shop-2.webp" alt="柜台前的客人在等点单" width="1100" height="674"></figure>
+        <figure class="pin pin-c"><img src="assets/shop-3.webp" alt="橱窗后正在出餐的师傅" width="1100" height="682"></figure>
+        <figure class="pin pin-d"><img src="assets/shop-4.webp" alt="满座的客人" width="1100" height="674"></figure>
         <div class="fcard" id="fcard">
           <div class="fcard-head">
             <span class="thumb"><img src="assets/hero-store.jpg" alt="示例门店" width="1400" height="904"></span>
@@ -334,12 +379,30 @@
         <a class="pill-btn light" href="https://github.com/BOB7880" target="_blank" rel="noopener">全部源码
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
       </div>
-      <div class="wall" id="wall"></div>
+      <div class="wall" id="wall" data-reveal></div>
+    </div>
+  </section>
+
+  <section id="shoplife">
+    <div class="wrap">
+      <div class="sh">
+        <div>
+          <div class="eyebrow-sm">小店的日常</div>
+          <h2>这十个工具，伺候的就是这样的店</h2>
+          <p>早上出炉、柜台前排队、店员一边收银一边答话。这些场景里的每一句话，都要有人写、有人改、有人盯。</p>
+        </div>
+      </div>
+      <div class="gallery" data-reveal>
+        <figure class="g-big"><img src="assets/shop-1.webp" alt="烘焙店柜台，摆着刚出炉的点心" width="1000" height="1275" loading="lazy"><figcaption>柜台：今天出什么，写在黑板上</figcaption></figure>
+        <figure class="g-a"><img src="assets/shop-5.webp" alt="店员在和客人说话" width="1100" height="682" loading="lazy"><figcaption>柜台前：一句话说清今天有什么</figcaption></figure>
+        <figure class="g-b"><img src="assets/shop-6.webp" alt="店面一角" width="1100" height="682" loading="lazy"><figcaption>门口：招牌和活动牌，就差一行字</figcaption></figure>
+        <figure class="g-c"><img src="assets/shop-3.webp" alt="橱窗后正在出餐的师傅" width="1100" height="682" loading="lazy"><figcaption>橱窗：图拍好了，文案还没写</figcaption></figure>
+      </div>
     </div>
   </section>
 
   <section id="why">
-    <div class="wrap split">
+    <div class="wrap split" data-reveal>
       <div>
         <div class="eyebrow-sm">为什么这么搭</div>
         <h2 style="font-size:clamp(24px,2.6vw,32px);letter-spacing:-.028em;font-weight:650;line-height:1.22;margin:0 0 16px">
@@ -385,7 +448,7 @@
           <p>不是写死的数字，是你现在看到的实况。</p>
         </div>
       </div>
-      <div class="livebox">
+      <div class="livebox" data-reveal>
         <div class="live-top">
           <span class="sdot" id="dot"></span>
           <b id="liveTitle">正在读 GitHub 上的公开数据…</b>
@@ -424,7 +487,7 @@
           <h2>不是一次做完，是按三个阶段长的</h2>
         </div>
       </div>
-      <div class="road">
+      <div class="road" data-reveal>
         <div class="stage">
           <span class="st-no"><i>✓</i>0 到 1 · 已完成</span>
           <h3>先做入口</h3>
@@ -452,7 +515,7 @@
           <h2>四条，说清楚就行</h2>
         </div>
       </div>
-      <div class="about">
+      <div class="about" data-reveal>
         <div class="abox"><div class="ah"><i class="t-v"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13.8 6.2a3.6 3.6 0 0 0 5 5l1.4 1.4-2.4 2.4-9.6-9.6 2.4-2.4z"/><path d="M8.2 9.4 3 14.6l2.8 2.8 5.2-5.2"/></svg></i><h4>在做什么</h4></div><p>给门店做活动内容：从判断接不接，到文案体检，到交付清单。也在给同行做工具，把重复的手工活变成一次点选。</p></div>
         <div class="abox"><div class="ah"><i class="t-b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.4 3.4 8 12 12.6 20.6 8z"/><path d="M3.4 12.6 12 17.2l8.6-4.6"/><path d="M3.4 16.8 12 21.4l8.6-4.6"/></svg></i><h4>怎么做</h4></div><p>先跑通一条流，再往上长功能。每件都做成一个 HTML 加一个 JS，没有依赖没有构建，双击就能开。</p></div>
         <div class="abox"><div class="ah"><i class="t-g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="M8.4 12.2l2.4 2.4 4.8-5"/></svg></i><h4>能验证到哪一步</h4></div><p>工作台 33 条单元测试加 60 条页面断言，地址后面加 selftest=1 就能自己看，每次推送自动跑一遍。</p></div>
@@ -463,7 +526,7 @@
 
   <section id="contact" style="padding-top:0">
     <div class="wrap">
-      <div class="cta">
+      <div class="cta" data-reveal>
         <div>
           <h3>想拿去用、想改、想指出哪里不对</h3>
           <p>三个地方都通着，随便挑一个。</p>
@@ -660,6 +723,24 @@ async function loadDeploy(){
 loadLive();
 loadDeploy();
 checkAd();
+
+/* 滚到视口才出现，子元素错开一点，页面有呼吸 */
+(function(){
+  const els = Array.from(document.querySelectorAll('[data-reveal]'));
+  if(!els.length) return;
+  if(!('IntersectionObserver' in window)){ return; }
+  els.forEach(function(el){
+    el.classList.add('reveal');
+    const kids = Array.from(el.children);
+    kids.forEach(function(k, i){ k.style.transitionDelay = Math.min(i * 55, 330) + 'ms'; });
+  });
+  const io = new IntersectionObserver(function(list){
+    list.forEach(function(en){
+      if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+    });
+  }, { rootMargin: '0px 0px -10% 0px', threshold: 0.08 });
+  els.forEach(function(e){ io.observe(e); });
+})();
 </script>
 </body>
 </html>
