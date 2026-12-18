@@ -1,15 +1,15 @@
-# 首屏地图怎么画的
+# 首屏背景怎么画的（现在是等高线）
 
-1. 用 Overpass 拉街区路网（只要 highway，不要标注）：
+1. 拉公开地形高程瓦片（terrarium 编码，R*256+G+B/256-32768 就是海拔）：
 
 ```
-[out:json][timeout:60];
-way["highway"](31.2215,121.4340,31.2385,121.4620);
-out geom;
+https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png
 ```
 
-2. 用 Pillow 按道路等级画线：motorway 最粗，residential 细，footway 更细；先画细再画粗，粗的压在上面。
-3. 导出一张浅色（白底 + #DEDEE6 小路 + #C0C0D0 主路）和一张深色（#0C0D10 底 + #1E222B / #2E3444）。
-4. 存成 webp，浅色深色各一张，页面里按 `data-theme` 切换。
+2. 解成海拔矩阵，用 scipy 重平滑（sigma 7），这样等值线是舒展的曲线而不是锯齿。
+3. 画等值线：对每个 60 米的高度层，`alpha = clip(1 - |h-lv| / (|∇h| * w), 0, 1)`，w 控制线宽（0.85 细线，每 4 条加粗到 1.8）。
+4. 自动挑一块等高线最均匀的窗口（坡度均值大、方差小），避免一半空白一半糊。
+5. 导两份：浅色（白底 + #DFDFE8 线）和深色（#0B0C0F 底 + #262A34 线）。
+6. CSS 里 `.hero-map` 再叠 `opacity:.7` 和一层径向遮罩（标题区让空），底部渐变到页面底色。
 
-数据署名：© OpenStreetMap 贡献者（ODbL）。页脚已经写上。
+> 之前也试过用 OpenStreetMap 街道数据画路网，两块都留着思路：路网版本看着太碎，容易压字，所以换成等高线。

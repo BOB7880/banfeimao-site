@@ -75,9 +75,10 @@
 
   /* 首屏 */
   .hero{position:relative;padding:66px 0 0;text-align:center;overflow:hidden}
-  .hero-map{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;opacity:.92;
-            mask-image:radial-gradient(56% 50% at 50% 42%, rgba(0,0,0,0) 0%, rgba(0,0,0,.5) 62%, rgba(0,0,0,.95) 100%);
-            -webkit-mask-image:radial-gradient(56% 50% at 50% 42%, rgba(0,0,0,0) 0%, rgba(0,0,0,.5) 62%, rgba(0,0,0,.95) 100%)}
+  .hero-map{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;opacity:.7;
+            mask-image:radial-gradient(58% 52% at 50% 42%, rgba(0,0,0,0) 0%, rgba(0,0,0,.42) 60%, rgba(0,0,0,.92) 100%);
+            -webkit-mask-image:radial-gradient(58% 52% at 50% 42%, rgba(0,0,0,0) 0%, rgba(0,0,0,.42) 60%, rgba(0,0,0,.92) 100%)}
+  html[data-theme="dark"] .hero-map{opacity:.72}
   .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34%;z-index:0;pointer-events:none;
                background:linear-gradient(180deg,rgba(255,255,255,0) 0%,var(--bg) 92%)}
   .hero-map img{position:absolute;top:-40px;left:50%;transform:translateX(-50%);width:100%;min-width:1180px;height:auto;display:block}
@@ -272,8 +273,8 @@
 
   <section class="hero">
     <div class="hero-map" aria-hidden="true">
-      <img class="map-light" src="assets/hero-map-light.webp?v=2" width="2400" height="1100" alt="" decoding="async">
-      <img class="map-dark" src="assets/hero-map-dark.webp?v=2" width="2400" height="1100" alt="" decoding="async">
+      <img class="map-light" src="assets/hero-contour-light.webp?v=1" width="2400" height="1100" alt="" decoding="async">
+      <img class="map-dark" src="assets/hero-contour-dark.webp?v=1" width="2400" height="1100" alt="" decoding="async">
     </div>
 
     <div class="wrap hero-inner">
@@ -475,7 +476,7 @@
       <span>半肥猫</span><span>·</span><span>紫鲸 AI</span><span>·</span>
       <a href="https://github.com/BOB7880/banfeimao-site" target="_blank" rel="noopener">这一页的源码</a><span>·</span>
       <span>MIT</span><span>·</span><span id="built"></span>
-      <span>·</span><span>首屏地图由 OpenStreetMap 街道数据绘制，© OpenStreetMap 贡献者</span>
+      <span>·</span><span>首屏等高线由公开地形高程数据绘制</span>
     </div>
   </footer>
 </main>
