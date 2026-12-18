@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>半肥猫 · 门店活动的内容工具</title>
+<meta name="description" content="半肥猫的个人站：给门店活动这条活计做的小工具，十个作业都在这里，开源可下载。">
+<meta property="og:title" content="半肥猫 · 门店活动的内容工具">
+<meta property="og:description" content="十个作业，一条活计：门店活动从写到发，能自动的自动，不能自动的留个人看一眼。">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%236D4AFF'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='sans-serif'%3E%E7%8C%AB%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#F5F6FB; --panel:#FFFFFF; --ink:#171A24; --ink2:#5C6377; --ink3:#9AA1B4;
+    --line:#EDEFF6; --brand:#6D4AFF; --brand2:#4B2AD6; --brand3:#8E6BFF;
+    --ok:#1E8F52; --ok-bg:#E6F6EC; --warn:#B0760A; --warn-bg:#FDF3DC;
+    --sv2:#FAFBFE; --sv4:#F7F6FF;
+    --shadow:0 1px 2px rgba(16,24,40,.04), 0 10px 30px rgba(16,24,40,.07);
+    --r:20px;
+  }
+  html[data-theme="dark"]{
+    --bg:#0D0F16; --panel:#151925; --ink:#EAEDF7; --ink2:#A5ADC4; --ink3:#6F778E;
+    --line:#242A3A; --brand:#8E6BFF; --brand2:#6D4AFF; --brand3:#B9A2FF;
+    --ok:#4ED08A; --ok-bg:#123020; --warn:#E9B44C; --warn-bg:#33280D;
+    --sv2:#181D2A; --sv4:#202736;
+    --shadow:0 1px 2px rgba(0,0,0,.3), 0 10px 30px rgba(0,0,0,.35);
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    background:radial-gradient(900px 520px at 6% -8%, #EDE7FF 0%, rgba(237,231,255,0) 62%),
+               radial-gradient(760px 420px at 98% 2%, #E6F0FF 0%, rgba(230,240,255,0) 58%), var(--bg);
+    color:var(--ink); line-height:1.65; -webkit-font-smoothing:antialiased;
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  }
+  html[data-theme="dark"] body{
+    background:radial-gradient(900px 520px at 6% -8%, #1B1636 0%, rgba(27,22,54,0) 62%),
+               radial-gradient(760px 420px at 98% 2%, #12203A 0%, rgba(18,32,58,0) 58%), var(--bg);
+  }
+  a{color:inherit}
+  .wrap{max-width:1020px;margin:0 auto;padding:0 22px}
+
+  header{position:sticky;top:0;z-index:20;backdrop-filter:blur(12px);background:rgba(255,255,255,.72);border-bottom:1px solid var(--line)}
+  html[data-theme="dark"] header{background:rgba(21,25,37,.78)}
+  .bar{display:flex;align-items:center;gap:14px;padding:13px 0}
+  .logo{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;flex:none;color:#fff;
+        background:linear-gradient(140deg,var(--brand3) 0%,var(--brand) 46%,var(--brand2) 100%);
+        box-shadow:0 6px 16px rgba(109,74,255,.3)}
+  .logo svg{width:22px;height:22px;display:block}
+  .who{font-size:15.5px;font-weight:700;line-height:1.2}
+  .who small{display:block;font-size:12px;font-weight:400;color:var(--ink3)}
+  nav{margin-left:auto;display:flex;gap:4px;align-items:center}
+  nav a{font-size:14px;color:var(--ink2);text-decoration:none;padding:8px 12px;border-radius:10px;transition:.14s}
+  nav a:hover{background:var(--sv4);color:var(--ink)}
+  .tbtn{font:inherit;font-size:13px;font-weight:600;padding:8px 13px;border-radius:10px;border:1px solid var(--line);
+        background:var(--sv2);color:var(--ink2);cursor:pointer;transition:.14s}
+  .tbtn:hover{background:var(--sv4);color:var(--ink)}
+
+  .hero{padding:64px 0 30px}
+  .tag{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:var(--brand2);
+       background:var(--sv2);border:1px solid var(--line);padding:6px 13px;border-radius:999px}
+  html[data-theme="dark"] .tag{color:var(--brand3)}
+  h1{font-size:clamp(30px,5.4vw,50px);line-height:1.18;letter-spacing:-.02em;margin:18px 0 0;font-weight:800}
+  h1 em{font-style:normal;background:linear-gradient(120deg,var(--brand3),var(--brand2));-webkit-background-clip:text;
+        background-clip:text;color:transparent}
+  .lead{font-size:clamp(15px,2.2vw,18px);color:var(--ink2);margin:18px 0 0;max-width:44em}
+  .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+  .btn{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:700;text-decoration:none;
+       padding:13px 20px;border-radius:13px;border:1px solid var(--line);background:var(--panel);color:var(--ink);
+       box-shadow:var(--shadow);transition:.15s}
+  .btn:hover{transform:translateY(-1px)}
+  .btn.p{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;border-color:transparent;
+         box-shadow:0 10px 24px rgba(109,74,255,.3)}
+  .btn svg{width:17px;height:17px}
+  .meta-row{display:flex;gap:22px;flex-wrap:wrap;margin-top:30px;font-size:13px;color:var(--ink3)}
+  .meta-row b{color:var(--ink);font-size:15px;font-weight:800;display:block}
+
+  section{padding:46px 0}
+  .sh{display:flex;align-items:baseline;gap:12px;margin-bottom:20px}
+  .sh h2{font-size:21px;margin:0;letter-spacing:-.01em}
+  .sh span{font-size:13px;color:var(--ink3)}
+
+  .wall{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  .card{position:relative;display:block;text-decoration:none;background:var(--panel);border:1px solid var(--line);
+        border-radius:var(--r);padding:20px 22px;box-shadow:var(--shadow);transition:.16s;overflow:hidden}
+  .card:hover{transform:translateY(-2px);border-color:#CFC4FF}
+  html[data-theme="dark"] .card:hover{border-color:#332C5C}
+  .card .no{font-size:12px;font-weight:800;color:var(--brand2);letter-spacing:.06em}
+  html[data-theme="dark"] .card .no{color:var(--brand3)}
+  .card h3{font-size:17px;margin:6px 0 6px;letter-spacing:-.01em}
+  .card p{font-size:13.5px;color:var(--ink2);margin:0;line-height:1.6}
+  .card .go{position:absolute;right:18px;top:18px;color:var(--ink3);transition:.16s}
+  .card:hover .go{color:var(--brand);transform:translate(2px,-2px)}
+  .card .go svg{width:16px;height:16px}
+  .card.hot{background:linear-gradient(150deg,#F7F4FF 0%,#FFFFFF 55%)}
+  html[data-theme="dark"] .card.hot{background:linear-gradient(150deg,#1B1A34 0%,var(--panel) 58%)}
+  .chip{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:999px;
+        background:var(--ok-bg);color:var(--ok);margin-left:8px;vertical-align:2px}
+
+  .live{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:22px 24px}
+  .live-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+  .dot{width:8px;height:8px;border-radius:999px;background:var(--ok);box-shadow:0 0 0 4px rgba(30,143,82,.14)}
+  .dot.off{background:var(--warn);box-shadow:0 0 0 4px rgba(176,118,10,.14)}
+  .live-top b{font-size:14.5px}
+  .live-top .stamp{margin-left:auto;font-size:12.5px;color:var(--ink3);font-variant-numeric:tabular-nums}
+  .kv{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .kv div{background:var(--sv2);border-radius:14px;padding:14px 16px}
+  .kv span{font-size:12.5px;color:var(--ink3);display:block}
+  .kv b{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+  .recent{margin-top:16px;border-top:1px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:9px}
+  .recent a{display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:13.5px;color:var(--ink2);
+            text-decoration:none;padding:8px 10px;border-radius:10px;transition:.14s}
+  .recent a:hover{background:var(--sv4);color:var(--ink)}
+  .recent time{font-size:12px;color:var(--ink3);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .note{font-size:12.5px;color:var(--ink3);margin-top:14px}
+
+  .about{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  .about .box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px;box-shadow:var(--shadow)}
+  .about .box h3{margin:0 0 6px;font-size:15.5px}
+  .about .box p{margin:0;font-size:13.5px;color:var(--ink2)}
+
+  .contact{background:linear-gradient(140deg,#F6F3FF 0%,#EEF3FF 100%);border:1px solid #E4DDFF;border-radius:var(--r);padding:26px 26px}
+  html[data-theme="dark"] .contact{background:linear-gradient(140deg,#1B2033 0%,#151A28 100%);border-color:#262C40}
+  .contact h2{margin:0 0 8px;font-size:20px}
+  .contact p{margin:0 0 18px;font-size:14px;color:var(--ink2)}
+  .contact .links{display:flex;gap:12px;flex-wrap:wrap}
+  .contact .links a{display:inline-flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);
+                    border-radius:12px;padding:12px 16px;text-decoration:none;font-size:14px;font-weight:600;transition:.15s}
+  .contact .links a:hover{border-color:#C9BBFF;box-shadow:0 8px 20px rgba(109,74,255,.14);transform:translateY(-1px)}
+  .contact .links svg{width:16px;height:16px;color:var(--ink3)}
+
+  footer{padding:34px 0 60px;color:var(--ink3);font-size:12.5px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  footer a{color:var(--brand2);text-decoration:none}
+
+  @media (max-width:820px){
+    .wall,.about{grid-template-columns:1fr}
+    .kv{grid-template-columns:repeat(2,1fr)}
+    nav a:not(.keep){display:none}
+    .hero{padding:40px 0 20px}
+    section{padding:34px 0}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <span class="logo" aria-hidden="true"><svg viewBox="0 0 671.81 671.81" fill="currentColor"><g><path d="M564.03,418.54c-39.66,45.86-86.11,79.46-148.97,85.08c-75.49,6.76-148.3-4.76-218.57-31.99c-39.48-15.3-66.52-43.3-77.17-85.41c-1.63-6.45-1.95-13.3-5.75-20.92c-2.59,17.83-3.57,33.7,1.86,49.62c7.55,22.12,22.41,38.65,39.96,52.88c29.19,23.67,63.98,36.85,99.13,47.67c70.02,21.55,141.81,26.45,214.48,16.6c24.05-3.26,45.8-11.27,62.39-30.26c19.82-22.69,30.9-49.37,36.87-78.48c0.57-2.79,0.91-5.81-0.47-9.57C566.15,415.85,565.15,417.24,564.03,418.54z"/><path d="M353.67,550.84c-12.59-1.79-25.23-3.22-37.76-5.33c-5.34-0.9-10.05-0.42-14.65,2.21c-12.37,7.06-23.29,16.13-36.47,25.86c27.27,4.19,51.71,1.07,75.68-7.03c5.84-1.97,11.48-4.3,15.47-9.28c1.21-1.51,3.42-2.96,2.52-5.15C357.68,550.23,355.31,551.08,353.67,550.84z"/><path d="M403.67,163.66c5.57-21.26,1.21-40.89-8.64-59.51c-4.52-8.55-10.25-16.46-18.91-21.43c-7.1-4.07-16.27-2.52-20.81,3.11c-4.02,4.98-3.97,12.49,0.91,18.25C372.57,123.4,389.68,142.1,403.67,163.66z"/><path d="M460.65,143.71c9.4-14.54,20.77-27.62,31.08-41.49c3.5-4.71,4.54-9.72,1.77-14.98c-2.88-5.46-7.88-7.67-13.88-7.81c-6.09-0.15-10.87,2.83-14.61,7.14c-19.7,22.71-25.97,48.71-18.6,80.04C451.87,157.81,456.14,150.68,460.65,143.71z"/><path d="M493.02,248.09c-45.6-29.03-96.87-29.5-137.52-0.3c-38.24,27.47-62.66,64.77-77.16,109.01c-3.11,9.5-6.46,18.65-13.33,26.27c-26.62,29.51-83.55,36.71-116.16-12.22c-9.38-14.07-8.91-15.89,6.29-22.87c17.44-8.01,31.04-20.21,40.52-36.91c6.12-10.78,7.26-22.05,3.1-33.82c-1.75-4.96-4.89-7.93-10.28-6.66c-17.05,4-31.06,12.43-39.99,28.11c-4.6,8.07-6.75,16.97-9.13,25.81c-0.82,3.04-1.7,6.24-5.37,6.61c-3.62,0.37-5.37-2.56-6.75-5.28c-1.95-3.85-3.68-7.82-5.32-11.82c-8.68-21.19-23.64-35.29-46.18-40.65c-8.62-2.05-11.47,0.61-10.12,9.49c0.95,6.27,2.42,12.46,5.26,18.26c7.89,16.13,19.93,27.74,37.33,32.64c9.44,2.66,14.62,7.96,16.68,17.38c2.39,10.92,5.28,21.75,8.19,32.55c9.6,35.56,31.04,60.46,65.77,73.86c19.76,7.62,40.06,13.23,60.58,18.14c35.45,8.5,71.13,15.61,113.91,15.49c20.97-0.45,47.99-2,73.98-10.07c44.48-13.82,79.25-41.75,108.75-76.93c12.2-14.55,15.29-31.22,11.16-49.43C556.89,309.19,532.78,273.4,493.02,248.09z M514.48,370.5c-5.94,0.23-12.66-5.78-12.52-11.01c0.13-4.64,6.56-11,11.09-10.96c4.63,0.05,10.02,6.76,10.15,13.17C523.03,366.82,520.37,370.27,514.48,370.5z"/></g></svg></span>
+    <div class="who">半肥猫<small>紫鲸 AI · 门店活动的内容工具</small></div>
+    <nav>
+      <a href="#works">作品</a>
+      <a href="#live">数据</a>
+      <a href="#about">关于</a>
+      <a href="#contact" class="keep">联系</a>
+      <button class="tbtn" id="themeBtn" onclick="themeToggle()">深色</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <section class="hero">
+      <span class="tag">一个人 · 十天 · 十个作业</span>
+      <h1>给门店活动这条活计，<br>做<em>能天天用</em>的小工具。</h1>
+      <p class="lead">
+        我不写大系统。我把门店活动从「写」到「发」到「交付」这条线上，让人反复卡住的那几处，一处一处做成小工具：
+        能自动的自动，不能自动的留个人看一眼。全部开源，下载下来就能用，数据存在你自己电脑上。
+      </p>
+      <div class="cta">
+        <a class="btn p" href="#works">看这十件东西
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
+        <a class="btn" href="https://bob7880.github.io/banfeimao-workbench/" target="_blank" rel="noopener">直接打开工作台
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+      </div>
+      <div class="meta-row">
+        <div><b>10</b>个作业，全部公开</div>
+        <div><b>0</b>依赖，双击就能开</div>
+        <div><b>60</b>条页面自测断言</div>
+        <div><b>MIT</b>随便拿走改</div>
+      </div>
+    </section>
+
+    <section id="works">
+      <div class="sh"><h2>十件东西</h2><span>从判断接不接到把作品发到公网，按做的顺序排</span></div>
+      <div class="wall">
+
+        <a class="card" href="https://github.com/BOB7880/banfeimao-shadow" target="_blank" rel="noopener">
+          <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+          <div class="no">01 · 场景梳理</div>
+          <h3>先想清楚该不该做</h3>
+          <p>把一件想做的事拆成可验证的假设，写清哪一步最便宜、失败的样子长什么样。</p>
+        </a>
+
+        <a class="card" href="https://github.com/BOB7880/banfeimao-shadow" target="_blank" rel="noopener">
+          <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+          <div class="no">02 · 搓 Partner</div>
+          <h3>半半：我的另半个自己</h3>
+          <p>一个只做判断的搭档。接不接、边界在哪、最便宜的验证动作是什么。</p>
+        </a>
+
+        <a class="card" href="https://github.com/BOB7880/banfeimao-workbench" target="_blank" rel="noopener">
+          <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+          <div class="no">03 · 封装 Skill</div>
+          <h3>一句话能调起来的技能卡</h3>
+          <p>把「怎么做一次探店短片」这种手艺写成一张卡，下次换个人也能照着跑。</p>
+        </a>
+
+        <a class="card" href="https://github.com/BOB7880/banfeimao-workbench" target="_blank" rel="noopener">
+          <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+          <div class="no">04 · 双三角</div>
+          <h3>一单到底交几样</h3>
+          <p>收进来什么、交出去什么、每样凭什么算数，一张三角图讲完。</p>
+        </a>
+
+        <a class="card" href="https://github.com/BOB7880/banfeimao-notekeeper" target="_blank" rel="noopener">
+          <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+          <div class="no">05 · 建知识库</div>
+          <h3>把散落的东西收进来</h3>
+          <p>资料放背景，工作台放正在推进的事。两件事分开，才不会被自己淹掉。</p>
+        </a>
+
+        <a class="card" href="https://github.com/BOB7880/banfeimao-notekeeper" target="_blank" rel="noopener">
+          <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+          <div class="no">06 · Agent 助理</div>
+          <h3>记事员：只记录，不瞎指挥</h3>
+          <p>接住一句话，按四类归档，每天给清单。它不替你判断，只保证你说过的话不丢。</p>
+        </a>
+
+        <a class="card" href="https://github.com/BOB7880/banfeimao-shadow" target="_blank" rel="noopener">
+          <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+          <div class="no">07 · Agent 分身</div>
+          <h3>六层加一本账</h3>
+          <p>把角色文档拆成六层，接上判断卡和决策台账。它能被追问，也能被翻旧账。</p>
+        </a>
+
+        <a class="card hot" href="https://bob7880.github.io/banfeimao-store-check/" target="_blank" rel="noopener">
+          <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+          <div class="no">08 · VibeCoding<span class="chip">在线能用</span></div>
+          <h3>门店活动文案体检器</h3>
+          <p>粘一段活动文案，三十秒出体检报告：三秒能看懂，不踩红线，优惠和赠品写清没。判定只三档，附改法。</p>
+        </a>
+
+        <a class="card hot" href="https://bob7880.github.io/banfeimao-workbench/" target="_blank" rel="noopener">
+          <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+          <div class="no">09 · AI 工作台<span class="chip">在线能用</span></div>
+          <h3>门店活动交付工作台</h3>
+          <p>一条任务流六个里程碑。看板能拖，日历按截止日排，时间线看得出哪周挤，欠账清单一屏看完今天就动手。</p>
+        </a>
+
+        <a class="card hot" href="#works">
+          <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg></span>
+          <div class="no">10 · 个人网站<span class="chip">你正在看</span></div>
+          <h3>就是这一页</h3>
+          <p>把十件东西摆到一个地址上。页面自己会拉数据，push 就更新，手机打开也正常。</p>
+        </a>
+
+      </div>
+    </section>
+
+    <section id="live">
+      <div class="sh"><h2>这一页自己会更新</h2><span>不是写死的数字，是你现在看到的实况</span></div>
+      <div class="live">
+        <div class="live-top">
+          <span class="dot" id="dot"></span>
+          <b id="liveTitle">正在读 GitHub 上的公开数据…</b>
+          <span class="stamp" id="liveStamp"></span>
+        </div>
+        <div class="kv">
+          <div><span>公开仓库</span><b id="n1">–</b></div>
+          <div><span>门店相关作品</span><b id="n2">4</b></div>
+          <div><span>页面自测断言</span><b>60</b></div>
+          <div><span>单元测试</span><b>33</b></div>
+        </div>
+        <div class="recent" id="recent"></div>
+        <p class="note" id="liveNote">
+          数据来源：GitHub 公开接口 <code>api.github.com/users/BOB7880/repos</code>。拉不到时用页面里带的快照，不会白屏。
+        </p>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="sh"><h2>关于我</h2><span>三条，说清楚就行</span></div>
+      <div class="about">
+        <div class="box">
+          <h3>在做什么</h3>
+          <p>给门店做活动内容：从判断接不接，到文案体检，到交付清单。也在给同行做工具，把重复的手工活变成一次点选。</p>
+        </div>
+        <div class="box">
+          <h3>怎么做</h3>
+          <p>先跑通一条流，再往上长功能。每一件都做成一个 HTML 加一个 JS，没有依赖，没有构建，双击就能开，改完跑测试。</p>
+        </div>
+        <div class="box">
+          <h3>能验证到哪一步</h3>
+          <p>工作台有 33 条单元测试和 60 条页面断言，地址后面加 selftest=1 就能自己看；每次推送自动跑一遍。</p>
+        </div>
+        <div class="box">
+          <h3>不做什么</h3>
+          <p>不放真实客户的名字和数字，不做 CRM，不做财务，不替你下判断。这里只有工具和我自己写的东西。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="contact">
+        <h2>找我</h2>
+        <p>想拿去用、想改、想指出哪里不对，三个地方都通着。</p>
+        <div class="links">
+          <a href="https://github.com/BOB7880" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.5c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.6 9.6 0 0 1 5 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.35 4.7-4.58 4.94.36.31.68.92.68 1.86v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
+            GitHub · BOB7880</a>
+          <a href="https://www.zjai.ink/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 2.6 15.3 0 18M12 3c-2.6 2.7-2.6 15.3 0 18"/></svg>
+            紫鲸 AI 官网</a>
+          <a href="https://github.com/BOB7880/banfeimao-site/issues/new" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>
+            留一句意见</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>半肥猫</span><span>·</span><span>紫鲸 AI</span><span>·</span>
+      <a href="https://github.com/BOB7880/banfeimao-site" target="_blank" rel="noopener">这一页的源码</a><span>·</span>
+      <span>MIT</span><span>·</span><span id="built"></span>
+    </footer>
+  </div>
+</main>
+
+<script>
+/* 主题 */
+const THEME_KEY = 'bfm-site-theme';
+function applyTheme(t){
+  document.documentElement.dataset.theme = t;
+  document.getElementById('themeBtn').textContent = t === 'dark' ? '浅色' : '深色';
+}
+function themeToggle(){
+  const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  localStorage.setItem(THEME_KEY, t); applyTheme(t);
+}
+(function(){
+  const saved = localStorage.getItem(THEME_KEY);
+  const sysDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  applyTheme(saved || (sysDark ? 'dark' : 'light'));
+})();
+document.getElementById('built').textContent = '更新于 ' + new Date().toISOString().slice(0,10);
+
+/* 接上自己的数据：拉 GitHub 公开仓库 */
+const FALLBACK = { public_repos: 25, updated: '2026-12-18', recent: [
+  { name: 'banfeimao-store-check', at: '2026-12-18' },
+  { name: 'banfeimao-workbench', at: '2026-12-18' },
+  { name: 'banfeimao-shadow', at: '2026-12-18' },
+  { name: 'banfeimao-notekeeper', at: '2026-12-18' }
+]};
+
+function stampNow(){
+  const d = new Date(), p = n => String(n).padStart(2,'0');
+  return d.getFullYear() + '-' + p(d.getMonth()+1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+}
+function renderLive(data, live){
+  document.getElementById('n1').textContent = data.public_repos;
+  document.getElementById('liveTitle').textContent = live ? '已连上 GitHub，读的是现在这一秒的数据' : '没连上 GitHub，先用页面里带的快照';
+  document.getElementById('dot').classList.toggle('off', !live);
+  document.getElementById('liveStamp').textContent = stampNow();
+  document.getElementById('recent').innerHTML = data.recent.map(function(r){
+    return '<a href="https://github.com/BOB7880/' + r.name + '" target="_blank" rel="noopener"><span>' + r.name + '</span><time>' + r.at + '</time></a>';
+  }).join('');
+}
+async function loadLive(){
+  try{
+    const res = await fetch('https://api.github.com/users/BOB7880/repos?per_page=100&sort=pushed', { headers: { 'Accept': 'application/vnd.github+json' } });
+    if(!res.ok) throw new Error('status ' + res.status);
+    const list = await res.json();
+    const recent = list.slice(0, 4).map(function(r){ return { name: r.name, at: (r.pushed_at || '').slice(0, 10) }; });
+    renderLive({ public_repos: list.length, recent: recent }, true);
+  }catch(e){
+    renderLive(FALLBACK, false);
+  }
+}
+loadLive();
+</script>
+</body>
+</html>

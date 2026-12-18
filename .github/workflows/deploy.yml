@@ -1,0 +1,51 @@
+name: deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 文件体检
+        run: |
+          test -f index.html
+          test -f README.md
+          grep -q "半肥猫" index.html
+      - name: 外链体检
+        run: |
+          python3 - <<'PY'
+          import re, sys
+          html = open('index.html', encoding='utf-8').read()
+          links = re.findall(r'href="(https?://[^"]+)"', html)
+          bad = [l for l in links if ' ' in l or l.endswith('"')]
+          print('外链', len(links), '个，异常', len(bad))
+          if bad:
+              print(bad); sys.exit(1)
+          PY
+  deploy:
+    needs: check
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.dep.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - id: dep
+        uses: actions/deploy-pages@v4
