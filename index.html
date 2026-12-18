@@ -212,6 +212,15 @@
   .cta p{margin:0;font-size:13.5px;color:var(--ink2)}
   .cta .links{display:flex;gap:10px;flex-wrap:wrap}
 
+
+  .qrstrip{display:flex;align-items:center;gap:20px;margin-top:16px;padding:18px 22px;border:1px solid var(--line);
+           border-radius:20px;background:var(--bg2);flex-wrap:wrap}
+  .qrstrip img{width:104px;height:104px;border-radius:12px;border:1px solid var(--line);background:#fff;flex:none}
+  .qrstrip .qrtxt{flex:1;min-width:200px}
+  .qrstrip b{display:block;font-size:15px;letter-spacing:-.01em;margin-bottom:5px}
+  .qrstrip p{margin:0;font-size:13px;color:var(--ink2);line-height:1.6}
+  html[data-theme="dark"] .qrstrip img{background:#fff}
+
   footer{border-top:1px solid var(--line);padding:26px 0 60px;font-size:12.5px;color:var(--ink3);
          display:flex;gap:10px;flex-wrap:wrap;align-items:center}
   footer a{color:var(--ink2)}
@@ -467,6 +476,15 @@
           <a class="pill-btn light" href="https://github.com/BOB7880/banfeimao-site/issues/new" target="_blank" rel="noopener">留一句意见
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         </div>
+      </div>
+      <div class="qrstrip">
+        <img src="assets/wechat-qr.png" alt="半肥猫 AI 研习社 公众号二维码" width="132" height="132" loading="lazy">
+        <div class="qrtxt">
+          <b>半肥猫 AI 研习社</b>
+          <p>公众号。把 AI 用到门店这门生意里的实操笔记，写工具，也写踩过的坑。</p>
+        </div>
+        <a class="pill-btn light" href="https://github.com/BOB7880" target="_blank" rel="noopener">先看代码
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
       </div>
     </div>
   </section>
